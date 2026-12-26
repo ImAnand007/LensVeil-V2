@@ -1,0 +1,64 @@
+.wand-cursor {
+  position: fixed !important;
+  pointer-events: none !important;
+  width: 24px !important;
+  height: 24px !important;
+  border-radius: 50% !important;
+  background: linear-gradient(to bottom right, #4f46e5, #06b6d4) !important;
+  border: 2px solid rgba(255, 255, 255, 0.2) !important;
+  box-shadow: 0 0 12px rgba(79, 70, 229, 0.4) !important;
+  z-index: 9999 !important;
+  transform: translate(-50%, -50%) !important;
+  display: none;
+  align-items: center !important;
+  justify-content: center !important;
+  opacity: 0.9 !important;
+  /* intentionally no transition - cursor style changes must be instant/flash-free */
+}
+
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .wand-active .wand-cursor { display: flex; }
+  body.wand-active, .wand-active * { cursor: none !important; }
+}
+
+body input:not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="range"]):not([type="checkbox"]):not([type="radio"]),
+body textarea,
+body [contenteditable="true"] {
+  cursor: text !important;
+}
+
+.wand-cursor .wand-tip {
+  position: absolute !important;
+  width: 10px !important;
+  height: 10px !important;
+  background: white !important;
+  border-radius: 50% !important;
+  clip-path: polygon(50% 0%, 100% 25%, 0% 25%) !important;
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+}
+
+.wand-cursor .wand-inner {
+  position: absolute !important;
+  width: 18px !important;
+  height: 18px !important;
+  border-radius: 50% !important;
+  background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 60%) !important;
+  backdrop-filter: blur(4px) !important;
+  border: 1px solid rgba(255,255,255,0.2) !important;
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+}
+
+.wand-cursor::after {
+  content: "" !important;
+  position: absolute !important;
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: 50% !important;
+  background: radial-gradient(circle, rgba(79, 70, 229, 0.1) 0%, transparent 70%) !important;
+  pointer-events: none !important;
+  z-index: -1 !important;
+}
